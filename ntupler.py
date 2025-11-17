@@ -24,14 +24,20 @@ import glob
 directories = {
         "mc23_m1000" : "/data/atlas/users/dongq/scrach/mc23_13p6TeV.526114.MGPy8EG_A14N23LO_RS_G_hh_4tau_AW_c10_M1000.deriv.DAOD_PHYS.e8585_s4360_r15626_p6491/*.root.1",
         "mc23_m1500" : "/data/atlas/users/dongq/scrach/mc23_13p6TeV.526115.MGPy8EG_A14N23LO_RS_G_hh_4tau_AW_c10_M1500.deriv.DAOD_PHYS.e8585_s4360_r15626_p6491/*.root.1",
-        "mc23_m2000" : "/data/atlas/users/dongq/scrach/mc23_13p6TeV.526116.MGPy8EG_A14N23LO_RS_G_hh_4tau_AW_c10_M2000.deriv.DAOD_PHYS.e8585_s4360_r15626_p6491/*.root.1"
+        "mc23_m2000" : "/data/atlas/users/dongq/scrach/mc23_13p6TeV.526116.MGPy8EG_A14N23LO_RS_G_hh_4tau_AW_c10_M2000.deriv.DAOD_PHYS.e8585_s4360_r15626_p6491/*.root.1",
+        "mc20_m1000" : "/data/atlas/users/dongq/scrach/mc20_13TeV.526114.MGPy8EG_A14N23LO_RS_G_hh_4tau_AW_c10_M1000.deriv.DAOD_PHYS.e8582_e8455_s3797_r13144_r13146_p6697/*.root.1",
+        "mc20_m1500" : "/data/atlas/users/dongq/scrach/mc20_13TeV.526115.MGPy8EG_A14N23LO_RS_G_hh_4tau_AW_c10_M1500.deriv.DAOD_PHYS.e8582_e8455_s3797_r13144_r13146_p6697/*.root.1",
+        "mc20_m2000" : "/data/atlas/users/dongq/scrach/mc20_13TeV.526116.MGPy8EG_A14N23LO_RS_G_hh_4tau_AW_c10_M2000.deriv.DAOD_PHYS.e8582_e8455_s3797_r13144_r13146_p6697/*.root.1",
 }
 
 files = {k: glob.glob(v) for k, v in directories.items()}
 
 # cata= 'mc23_m1000'
 # cata= 'mc23_m1500'
-cata= 'mc23_m2000'
+# cata= 'mc23_m2000'
+# cata= 'mc20_m1000'
+# cata= 'mc20_m1500'
+cata= 'mc20_m2000'
 
 df = Helpers.MakexAODDataFrame(files[cata])
 
@@ -53,10 +59,10 @@ col_to_write = [
     'truth_matched_lead_tau_p4',
     'truth_matched_subl_tau_p4',
     'truth_matched_lead_ntrk',
-        'truth_matched_subl_ntrk',
-        'truth_matched_lead_q',
-        'truth_matched_subl_q',
-        'truth_matched_ditau_ntracks',
+    'truth_matched_subl_ntrk',
+    'truth_matched_lead_q',
+    'truth_matched_subl_q',
+    'truth_matched_ditau_ntracks',
 ]
 
 df = df .Define('truthTauPairs', 'findDAODTruthHttHadPair(TruthTausWithDecayVertices)')\
