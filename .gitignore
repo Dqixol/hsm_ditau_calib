@@ -1,0 +1,4 @@
+.nfs*
+tree*.root
+*.pdf
+.vscode

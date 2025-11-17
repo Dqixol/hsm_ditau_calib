@@ -1,0 +1,10 @@
+git clone {url_to_repo}
+cd hsm_ditau_calib
+
+setupATLAS
+lsetup rucio
+rucio download samples listed in the "samples" file, command in the same file
+
+asetup
+
+python ntupler.py
