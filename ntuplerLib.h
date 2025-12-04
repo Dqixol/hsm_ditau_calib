@@ -8,6 +8,7 @@
 #include <xAOD/Electron.h>
 #include <xAOD/MuonContainer.h>
 #include <xAOD/TruthParticleContainer.h>
+#include <xAODTracking/VertexContainer.h>
 #include <TLorentzVector.h>
 #endif
 
@@ -314,4 +315,14 @@ size_t getDiTauNTracks(const xAOD::DiTauJet* ditau){
 
 int getTauTruthNP(const TruthTauInfo& tau_info){
     return tau_info.hadrons_charged.size();
+}
+
+int getNPV(const xAOD::VertexContainer& vertices) {
+    int npv = 0;
+    for (const auto& vertex : vertices) {
+        if (vertex->vertexType() == xAOD::VxType::PriVtx) {
+            npv++;
+        }
+    }
+    return npv;
 }

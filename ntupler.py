@@ -9,6 +9,7 @@ ROOT.xAOD.TauJetContainer()
 ROOT.xAOD.MuonContainer()
 ROOT.xAOD.ElectronContainer()
 ROOT.xAOD.EventInfo()
+ROOT.xAOD.VertexContainer()
 ROOT.gInterpreter.Declare('#include "ntuplerLib.h"')
 
 from xAODDataSource import Helpers
